@@ -47,7 +47,7 @@ if st.session_state.pop("_clear_registration_form", False):
         "language_pref3": "Select Language",
         "plus_two_board": "Select Board",
         "plus_two_stream": "",
-        "plus_two_percentage": "Select Percentage"
+        "plus_two_percentage": "Select Percentage",
         "sslc_board": "Select Board",
         "sslc_stream": "Select Stream",
         "sslc_percentage": "Select Percentage",
