@@ -593,13 +593,16 @@ if program_level == "UG":
                     "Vocational (VHSE)",
                     "Technical",
                     "Other"
-                ]
+                ],
+                key="sslc_stream"
             )
 
         sslc_percentage = st.selectbox(
             "Percentage Obtained in 10 th *",
-            ["Select Percentage"] + PERCENTAGE_RANGES
+            ["Select Percentage"] + PERCENTAGE_RANGES,
+            key="sslc_percentage"
         )
+        
 elif program_level == "PG":
 
     with st.container(border=True):
@@ -803,23 +806,34 @@ with st.container(border=True):
                 guardian_contact,
                 address,
                 program_level,
-                major1_pref1,
-                major1_pref2 if major1_pref2 != "Select Course" else "",
-                major1_pref3 if major1_pref3 != "Select Course" else "",
-                major2_pref1 if major2_pref1 != "Select Course" else "",
-                major2_pref2 if major2_pref2 != "Select Course" else "",
-                major2_pref3 if major2_pref3 != "Select Course" else "",
+            
+                # UG Major 1 preferences
+                major1_pref1 if program_level == "UG" else "",
+                major1_pref2 if program_level == "UG" and major1_pref2 != "Select Course" else "",
+                major1_pref3 if program_level == "UG" and major1_pref3 != "Select Course" else "",
+            
+                # UG Major 2 preferences
+                major2_pref1 if program_level == "UG" and major2_pref1 != "Select Course" else "",
+                major2_pref2 if program_level == "UG" and major2_pref2 != "Select Course" else "",
+                major2_pref3 if program_level == "UG" and major2_pref3 != "Select Course" else "",
+            
+                # PG preferences
+                pg_pref1 if program_level == "PG" else "",
+                pg_pref2 if program_level == "PG" and pg_pref2 != "Select Course" else "",
+                pg_pref3 if program_level == "PG" and pg_pref3 != "Select Course" else "",
+            
+                # Second language preferences
                 saved_language_pref1,
                 saved_language_pref2,
                 saved_language_pref3,
+            
                 board,
                 stream,
                 percentage,
                 submission_date,
                 submission_time,
                 ", ".join(residential_training)
-            ]
-
+               ]
             try:
                 worksheet.append_row(
                     student_data,
