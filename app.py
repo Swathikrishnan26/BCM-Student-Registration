@@ -48,6 +48,9 @@ if st.session_state.pop("_clear_registration_form", False):
         "plus_two_board": "Select Board",
         "plus_two_stream": "",
         "plus_two_percentage": "Select Percentage"
+        "sslc_board": "Select Board",
+        "sslc_stream": "Select Stream",
+        "sslc_percentage": "Select Percentage",
     }
 
     for key, value in reset_values.items():
@@ -438,7 +441,7 @@ with st.container(border=True):
             )
 
         st.markdown("---")
-
+        
         # ---------- MAJOR 2 ----------
 
         st.markdown("### Major 2 – Programme Preferences (Optional)")
@@ -448,27 +451,70 @@ with st.container(border=True):
         with col1:
             major2_pref1 = st.selectbox(
                 "Major 2 (Preference 1)",
-                ["Select Course"] + UG_COURSES,
+                ["Select Course"] + [
+                    c for c in UG_COURSES
+                    if c not in [major1_pref1, major1_pref2, major1_pref3]
+                ],
                 key="major2_pref1"
             )
 
         with col2:
             major2_pref2 = st.selectbox(
                 "Major 2 (Preference 2)",
-                ["Select Course"] + UG_COURSES,
+                ["Select Course"] + [
+                    c for c in UG_COURSES
+                    if c not in [
+                        major1_pref1, major1_pref2, major1_pref3,
+                        major2_pref1
+                    ]
+                ],
                 key="major2_pref2"
             )
 
         with col3:
             major2_pref3 = st.selectbox(
                 "Major 2 (Preference 3)",
-                ["Select Course"] + UG_COURSES,
+                ["Select Course"] + [
+                    c for c in UG_COURSES
+                    if c not in [
+                        major1_pref1, major1_pref2, major1_pref3,
+                        major2_pref1, major2_pref2
+                    ]
+                ],
                 key="major2_pref3"
             )
 
-    # ---------- PG PROGRAMME ----------
+        st.markdown("---")
 
-    
+
+        
+             # ---------- SECOND LANGUAGE PREFERENCE ----------
+
+        st.markdown("---")
+        st.markdown("### Second Language Preference")
+
+        col1, col2, col3 = st.columns(3)
+
+        with col1:
+            language_pref1 = st.selectbox(
+                "Second Language (Preference 1) *",
+                ["Select Language"] + SECOND_LANGUAGE_OPTIONS,
+                key="language_pref1"
+            )
+
+        with col2:
+            language_pref2 = st.selectbox(
+                "Second Language (Preference 2)",
+                ["Select Language"] + SECOND_LANGUAGE_OPTIONS,
+                key="language_pref2"
+            )
+
+        with col3:
+            language_pref3 = st.selectbox(
+                "Second Language (Preference 3)",
+                ["Select Language"] + SECOND_LANGUAGE_OPTIONS,
+                key="language_pref3"
+            )
     # ---------- PG PROGRAMME ----------
 
     elif program_level == "PG":
@@ -514,34 +560,7 @@ with st.container(border=True):
     else:
         st.info("Please select UG or PG to view available programmes.")
 
-    # ---------- SECOND LANGUAGE PREFERENCE ----------
-
-    st.markdown("---")
-    st.markdown("### Second Language Preference")
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        language_pref1 = st.selectbox(
-            "Second Language (Preference 1) *",
-            ["Select Language"] + SECOND_LANGUAGE_OPTIONS,
-            key="language_pref1"
-        )
-
-    with col2:
-        language_pref2 = st.selectbox(
-            "Second Language (Preference 2)",
-            ["Select Language"] + SECOND_LANGUAGE_OPTIONS,
-            key="language_pref2"
-        )
-
-    with col3:
-        language_pref3 = st.selectbox(
-            "Second Language (Preference 3)",
-            ["Select Language"] + SECOND_LANGUAGE_OPTIONS,
-            key="language_pref3"
-        )
-
+   
 # ---------- END OF PROGRAMME DETAILS ----------
 
         
@@ -560,6 +579,7 @@ if program_level == "UG":
             sslc_board = st.selectbox(
                 "Board of Examination *",
                 ["Select Board"] + SSLC_BOARDS
+                key="sslc_board"
             )
 
         with col2:
@@ -599,6 +619,7 @@ elif program_level == "PG":
              plus_two_stream = st.text_input(
                 "Current Stream of Study *",
                 placeholder="Enter your stream of study"
+                key="plus_two_stream"
             )
         plus_two_percentage = st.selectbox(
             "Percentage Obtained in 12 th*",
@@ -668,8 +689,10 @@ with st.container(border=True):
             errors.append("Please select UG or PG.")
 
         else:
+           
             if program_level == "UG":
-        # Major 1 validation
+
+                # Major 1 validation
                 if major1_pref1 == "Select Course":
                     errors.append("Please select Major 1 Preference 1.")
 
@@ -690,6 +713,18 @@ with st.container(border=True):
                 if len(major2_selections) != len(set(major2_selections)):
                     errors.append("Major 2 preferences must be different.")
 
+                # Second Language validation
+                if language_pref1 == "Select Language":
+                    errors.append("Please select Second Language Preference 1.")
+
+                language_selections = [
+                    p for p in [language_pref1, language_pref2, language_pref3]
+                    if p != "Select Language"
+                ]
+
+                if len(language_selections) != len(set(language_selections)):
+                    errors.append("Second Language preferences must be different.")
+
             elif program_level == "PG":
 
                 # PG validation
@@ -703,17 +738,6 @@ with st.container(border=True):
 
                 if len(pg_selections) != len(set(pg_selections)):
                     errors.append("PG preferences must be different.")
-            # Second Language validation
-            if language_pref1 == "Select Language":
-                errors.append("Please select Second Language Preference 1.")
-
-            language_selections = [
-                p for p in [language_pref1, language_pref2, language_pref3]
-                if p != "Select Language"
-            ]
-
-            if len(language_selections) != len(set(language_selections)):
-                errors.append("Second Language preferences must be different.")
 
         # Academic qualification validation
         if program_level == "UG":
@@ -760,6 +784,16 @@ with st.container(border=True):
             submission_time = now_ist.strftime("%I:%M %p")
 
             # Save student details
+            
+            if program_level == "UG":
+                saved_language_pref1 = language_pref1
+                saved_language_pref2 = language_pref2 if language_pref2 != "Select Language" else ""
+                saved_language_pref3 = language_pref3 if language_pref3 != "Select Language" else ""
+            else:
+                saved_language_pref1 = ""
+                saved_language_pref2 = ""
+                saved_language_pref3 = ""
+
             student_data = [
                 full_name,
                 dob.strftime("%d/%m/%Y"),
@@ -775,9 +809,9 @@ with st.container(border=True):
                 major2_pref1 if major2_pref1 != "Select Course" else "",
                 major2_pref2 if major2_pref2 != "Select Course" else "",
                 major2_pref3 if major2_pref3 != "Select Course" else "",
-                language_pref1,
-                language_pref2 if language_pref2 != "Select Language" else "",
-                language_pref3 if language_pref3 != "Select Language" else "",
+                saved_language_pref1,
+                saved_language_pref2,
+                saved_language_pref3,
                 board,
                 stream,
                 percentage,
