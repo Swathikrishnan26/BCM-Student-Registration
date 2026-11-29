@@ -39,6 +39,9 @@ if st.session_state.pop("_clear_registration_form", False):
         "major2_pref1": "Select Course",
         "major2_pref2": "Select Course",
         "major2_pref3": "Select Course",
+        "pg_pref1": "Select Course",
+        "pg_pref2": "Select Course",
+        "pg_pref3": "Select Course",
         "language_pref1": "Select Language",
         "language_pref2": "Select Language",
         "language_pref3": "Select Language",
@@ -465,73 +468,51 @@ with st.container(border=True):
 
     # ---------- PG PROGRAMME ----------
 
+    
+    # ---------- PG PROGRAMME ----------
+
     elif program_level == "PG":
 
-        st.markdown("### Major 1 – Programme Preferences")
+        st.markdown("### Programme Preferences")
 
         col1, col2, col3 = st.columns(3)
 
         with col1:
-            major1_pref1 = st.selectbox(
-                "Major 1 (Preference 1) *",
+            pg_pref1 = st.selectbox(
+                "Preference 1 *",
                 ["Select Course"] + PG_COURSES,
-                key="major1_pref1"
+                key="pg_pref1"
             )
 
         with col2:
-            major1_pref2 = st.selectbox(
-                "Major 1 (Preference 2)",
-                ["Select Course"] + PG_COURSES,
-                key="major1_pref2"
+            pg_pref2 = st.selectbox(
+                "Preference 2",
+                ["Select Course"] + [
+                    c for c in PG_COURSES
+                    if c != pg_pref1
+                ],
+                key="pg_pref2"
             )
 
         with col3:
-            major1_pref3 = st.selectbox(
-                "Major 1 (Preference 3)",
-                ["Select Course"] + PG_COURSES,
-                key="major1_pref3"
+            pg_pref3 = st.selectbox(
+                "Preference 3",
+                ["Select Course"] + [
+                    c for c in PG_COURSES
+                    if c not in [pg_pref1, pg_pref2]
+                ],
+                key="pg_pref3"
             )
 
-        st.markdown("---")
-
-        # ---------- MAJOR 2 ----------
-
-        st.markdown("### Major 2 – Programme Preferences (Optional)")
-
-        col1, col2, col3 = st.columns(3)
-
-        with col1:
-            major2_pref1 = st.selectbox(
-                "Major 2 (Preference 1)",
-                ["Select Course"] + PG_COURSES,
-                key="major2_pref1"
-            )
-
-        with col2:
-            major2_pref2 = st.selectbox(
-                "Major 2 (Preference 2)",
-                ["Select Course"] + PG_COURSES,
-                key="major2_pref2"
-            )
-
-        with col3:
-            major2_pref3 = st.selectbox(
-                "Major 2 (Preference 3)",
-                ["Select Course"] + PG_COURSES,
-                key="major2_pref3"
-            )
-
-    else:
-
-        st.info("Please select UG or PG to view available programmes.")
-
-        major1_pref1 = "Select Course"
-        major1_pref2 = "Select Course"
-        major1_pref3 = "Select Course"
+        major1_pref1 = pg_pref1
+        major1_pref2 = pg_pref2
+        major1_pref3 = pg_pref3
 
         major2_pref1 = "Select Course"
         major2_pref2 = "Select Course"
         major2_pref3 = "Select Course"
+    else:
+        st.info("Please select UG or PG to view available programmes.")
 
     # ---------- SECOND LANGUAGE PREFERENCE ----------
 
@@ -687,27 +668,41 @@ with st.container(border=True):
             errors.append("Please select UG or PG.")
 
         else:
-            # Major 1 validation
-            if major1_pref1 == "Select Course":
-                errors.append("Please select Major 1 Preference 1.")
+            if program_level == "UG":
+        # Major 1 validation
+                if major1_pref1 == "Select Course":
+                    errors.append("Please select Major 1 Preference 1.")
 
-            major1_selections = [
-                p for p in [major1_pref1, major1_pref2, major1_pref3]
-                if p != "Select Course"
-            ]
+                major1_selections = [
+                    p for p in [major1_pref1, major1_pref2, major1_pref3]
+                    if p != "Select Course"
+                ]
 
-            if len(major1_selections) != len(set(major1_selections)):
-                errors.append("Major 1 preferences must be different.")
+                if len(major1_selections) != len(set(major1_selections)):
+                    errors.append("Major 1 preferences must be different.")
 
-            # Major 2 validation (optional)
-            major2_selections = [
-                p for p in [major2_pref1, major2_pref2, major2_pref3]
-                if p != "Select Course"
-            ]
+                # Major 2 validation (optional)
+                major2_selections = [
+                    p for p in [major2_pref1, major2_pref2, major2_pref3]
+                    if p != "Select Course"
+                ]
 
-            if len(major2_selections) != len(set(major2_selections)):
-                errors.append("Major 2 preferences must be different.")
+                if len(major2_selections) != len(set(major2_selections)):
+                    errors.append("Major 2 preferences must be different.")
 
+            elif program_level == "PG":
+
+                # PG validation
+                if pg_pref1 == "Select Course":
+                    errors.append("Please select PG Preference 1.")
+
+                pg_selections = [
+                    p for p in [pg_pref1, pg_pref2, pg_pref3]
+                    if p != "Select Course"
+                ]
+
+                if len(pg_selections) != len(set(pg_selections)):
+                    errors.append("PG preferences must be different.")
             # Second Language validation
             if language_pref1 == "Select Language":
                 errors.append("Please select Second Language Preference 1.")
