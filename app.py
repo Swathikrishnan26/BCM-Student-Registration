@@ -618,7 +618,7 @@ elif program_level == "PG":
         with col2:
              plus_two_stream = st.text_input(
                 "Current Stream of Study *",
-                placeholder="Enter your stream of study"
+                placeholder="Enter your stream of study",
                 key="plus_two_stream"
             )
         plus_two_percentage = st.selectbox(
