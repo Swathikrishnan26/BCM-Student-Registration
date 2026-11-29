@@ -578,7 +578,7 @@ if program_level == "UG":
         with col1:
             sslc_board = st.selectbox(
                 "Board of Examination *",
-                ["Select Board"] + SSLC_BOARDS
+                ["Select Board"] + SSLC_BOARDS,
                 key="sslc_board"
             )
 
