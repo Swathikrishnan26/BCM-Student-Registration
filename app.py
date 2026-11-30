@@ -813,7 +813,6 @@ with st.container(border=True):
                 saved_language_pref3,
             
                 board,
-                stream,
                 percentage,
                 submission_date,
                 submission_time,
