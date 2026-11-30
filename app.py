@@ -278,12 +278,15 @@ UG_COURSES = [
     "B.Sc. (Hons) Physics",
     "B.Sc. (Hons) Chemistry",
     "B.Sc. (Hons) Botany",
+    "B.Sc. (Hons) Applied Psychology",
     "B.A. (Hons) English Language & Literature",
     "B.A. (Hons) Economics",
     "B.A. (Hons) Sociology",
     "B.A. (Hons) History",
-    "B.Com. (Hons) (SF)",
-    "B.Com. (Hons)"
+    "B.Com. (Hons) Finance & Taxation",
+    "B.Com. (Hons) CA",
+    "B.Com. (Hons) ACCA",
+    
 ]
 
 # ---------- PG COURSES ----------
@@ -293,7 +296,7 @@ PG_COURSES = [
     "M.Sc. Mathematics",
     "M.Sc. Home Science (Child Development) (SF)",
     "M.A. English",
-    "M.Com. (SF)",
+    "M.Com. Finance and Taxation/Business Analytics (SF)",
     "Master of Social Work (SF)"
 ]
 
