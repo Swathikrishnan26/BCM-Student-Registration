@@ -736,9 +736,6 @@ with st.container(border=True):
             if sslc_board == "Select Board":
                 errors.append("Please select your SSLC board.")
 
-            if sslc_stream == "Select Stream":
-                errors.append("Please select your current stream of study.")
-
             if sslc_percentage == "Select Percentage":
                 errors.append("Please select your SSLC percentage.")
 
@@ -763,7 +760,6 @@ with st.container(border=True):
             # Academic details
             if program_level == "UG":
                 board = sslc_board
-                stream = sslc_stream
                 percentage = sslc_percentage
             else:
                 board = plus_two_board
