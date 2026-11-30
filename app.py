@@ -582,21 +582,7 @@ if program_level == "UG":
                 key="sslc_board"
             )
 
-        with col2:
-            sslc_stream = st.selectbox(
-                "Stream of Study *",
-                [
-                    "Select Stream",
-                    "Science",
-                    "Commerce",
-                    "Humanities",
-                    "Vocational (VHSE)",
-                    "Technical",
-                    "Other"
-                ],
-                key="sslc_stream"
-            )
-
+        
         sslc_percentage = st.selectbox(
             "Percentage Obtained in 10 th *",
             ["Select Percentage"] + PERCENTAGE_RANGES,
