@@ -760,6 +760,7 @@ with st.container(border=True):
             # Academic details
             if program_level == "UG":
                 board = sslc_board
+                stream = ""
                 percentage = sslc_percentage
             else:
                 board = plus_two_board
@@ -813,6 +814,7 @@ with st.container(border=True):
                 saved_language_pref3,
             
                 board,
+                stream,
                 percentage,
                 submission_date,
                 submission_time,
